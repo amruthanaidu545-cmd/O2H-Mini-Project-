@@ -1,0 +1,248 @@
+/* Core Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(-50px) translateX(-50%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animation Utilities */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Components & Utilities */
+.card-hover-lift {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-color) !important;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-premium) !important;
+  border-color: rgba(37, 99, 235, 0.2) !important; /* Soft accent border on hover */
+}
+
+/* Smooth Button Transitions */
+.btn {
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+  border-radius: var(--radius-md) !important;
+  padding: 0.5rem 1.25rem;
+}
+
+.btn-rounded {
+  border-radius: 50px !important;
+}
+
+/* Custom Navigation Bar Styling */
+.navbar-custom {
+  background-color: rgba(15, 23, 42, 0.95) !important; /* Deep Slate dark navy with opacity */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.75rem 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.navbar-custom .navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-custom .nav-link {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Form Styles */
+.form-control-custom,
+.form-select-custom {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.625rem 1rem !important;
+  font-size: 0.95rem !important;
+  color: var(--text-primary) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.form-control-custom:focus,
+.form-select-custom:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+/* Stat Cards Premium Accents */
+.stat-card-border-primary { border-left: 4px solid var(--color-accent) !important; }
+.stat-card-border-warning { border-left: 4px solid var(--color-warning) !important; }
+.stat-card-border-success { border-left: 4px solid var(--color-success) !important; }
+.stat-card-border-info { border-left: 4px solid var(--color-info) !important; }
+
+/* Custom Badge Pill Overrides */
+.badge-custom {
+  padding: 0.4em 0.8em !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-sm) !important;
+}
+
+.bg-pending-light {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: #d97706 !important; /* Amber 600 */
+}
+
+.bg-inprogress-light {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+  color: #1d4ed8 !important; /* Blue 700 */
+}
+
+.bg-completed-light {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #047857 !important; /* Emerald 700 */
+}
+
+/* Floating Success Toast styling */
+.toast-success-custom {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1060;
+  min-width: 320px;
+  background-color: #10b981;
+  color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Modal Backdrop Overlay */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.4); /* slate-900 with opacity */
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.modal-custom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Layout offset for fixed header */
+.main-content-offset {
+  margin-top: 85px; /* Offset the 70px + margin navbar */
+}
+
+/* Premium Theme Toggle Button styling */
+.theme-toggle-btn {
+  border-radius: var(--radius-md) !important;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 6px 12px !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth) !important;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle-btn i {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:hover i {
+  transform: scale(1.1) rotate(15deg);
+}
+
+/* Form labels fallback override if Bootstrap color-scheme overrides them */
+.form-label {
+  color: var(--text-primary) !important;
+}
+
